@@ -5,7 +5,7 @@ import {
     registerUserController,
     loginUserController,
 } from '../controllers/usersController';
- //import { UserLoginDTO, UserRegisterDTO } from '../dtos/UserDTO'; // Comentamos esto por ahora
+ import { UserLoginDTO, UserRegisterDTO } from '../dtos/UserDTO'; // Comentamos esto por ahora
 
 const usersRouter = Router();
 
@@ -15,12 +15,12 @@ usersRouter.get('/:id', (req: Request<{ id: string }>, res: Response) =>
 );
 usersRouter.post(
     '/register',
-  (req: Request /* <unknown, unknown, UserRegisterDTO> */, res: Response) =>
+  (req: Request  <unknown, unknown, UserRegisterDTO> , res: Response) =>
     registerUserController(req, res),
 );
 usersRouter.post(
     '/login',
-  (req: Request /* <unknown, unknown, UserLoginDTO> */, res: Response) => loginUserController(req, res),
+  (req: Request  <unknown, unknown, UserLoginDTO> , res: Response) => loginUserController(req, res),
 );
 
 export default usersRouter;

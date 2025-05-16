@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-//import { AppointmentRegisterDTO } from '../dtos/AppointmentsDTO'; // Si tienes un DTO para registrar citas
+import { AppointmentRegisterDTO } from '../dtos/AppointmentsDTO'; // Si tienes un DTO para registrar citas
 
 export const getAppointmentsController = async (req: Request, res: Response): Promise<void> => {
 try {
@@ -35,7 +35,7 @@ try {
 };
 
 export const registerAppointmentsController = async (
-    req: Request /* <unknown, unknown, AppointmentRegisterDTO> */, // Descomentar si tienes un DTO
+    req: Request  <unknown, unknown, AppointmentRegisterDTO> , 
     res: Response,
 ): Promise<void> => {
 try {

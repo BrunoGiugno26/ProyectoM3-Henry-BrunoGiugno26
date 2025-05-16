@@ -1,6 +1,5 @@
 import { Request, Response, Router } from 'express';
 import { AppointmentRegisterDTO } from '../dtos/AppointmentsDTO';
-import { ParsedQs } from 'qs';
 import {
     cancelAppointmentController,
     getAppointmentByIdController,
@@ -16,10 +15,7 @@ appointmentsRouter.get('/:id', (req: Request<{ id: string }>, res: Response) =>
 );
 appointmentsRouter.post(
     '/schedule',
-    (
-        req: Request<Record<string, never>, Record<string, unknown>, AppointmentRegisterDTO, ParsedQs>,
-        res: Response,
-    ) => registerAppointmentsController(req, res),
+    (req: Request<unknown, unknown, AppointmentRegisterDTO>, res: Response) => registerAppointmentsController(req, res),
 );
 
 appointmentsRouter.put('/cancel/:id', (req: Request<{ id: string }>, res: Response) =>

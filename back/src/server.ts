@@ -3,12 +3,12 @@ import morgan from "morgan"
 import cors from "cors"
 import router from "./routes/indexRouter";
 
- const server: Application = express()
+const server: Application = express()
 
- server.use(express.json())
- server.use(morgan("dev"))
- server.use(cors())
- server.use(router)
+server.use(express.json())
+server.use(morgan("dev"))
+server.use(cors())
+server.use(router)
 
- export default server
+export default server
 
