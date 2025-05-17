@@ -1,7 +1,8 @@
 export interface UserRegisterDTO {
     name: string;
-    dni: number;
+    nDni: number;
     email: string;
+    birthdate: Date
     username: string;
     password: string;
 }
@@ -9,4 +10,10 @@ export interface UserRegisterDTO {
 export interface UserLoginDTO {
     username: string;
     password: string;
+}
+
+export interface UserDTO{
+    id: number,
+    name: string,
+    email:string
 }
