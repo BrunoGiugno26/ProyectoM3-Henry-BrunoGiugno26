@@ -1,18 +1,18 @@
-import { Config } from "./config/envs";
-import server from "./server";
-import "reflect-metadata";
-import * as dotenv from 'dotenv';
 import { AppDataSource } from "./config/dataSource";
+import { config } from "./config/envs";
+import server  from "./server";
 
-dotenv.config({ path: '.env' });
-
+import "reflect-metadata"
 AppDataSource.initialize()
-.then(() => {
-    console.log("Conexión a la base de datos realizada con éxito");
-    server.listen(Config.PORT, () => {
-    console.log(`El servidor está escuchando en ${Config.PORT}`);
-    });
+.then(()=>{
+    console.log("conexion a la base de datos con exito!");
+    
+server.listen(config.PORT,()=>{
+console.log(`El servidor esta escuchando en el puerto ${config.PORT}`);
+    })
+}).catch((error)=>{
+    console.log('error al contactar a la base de datos')
+    console.log(error);
+    
+    
 })
-.catch((error) => {
-    console.error("Error al conectar a la base de datos:", error);
-});

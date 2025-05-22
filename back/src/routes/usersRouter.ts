@@ -1,21 +1,13 @@
-import { Request, Response, Router } from 'express';
-import {
-    getUserByIdController,
-    getUsersController,
-    registerUserController,
-} from '../controllers/usersController';
-    import { UserRegisterDTO } from '../dtos/UserDTO'; 
+import { Request, Response, Router } from "express";
+import { getUsersControllers, getUserByIdController,registerUserController,LoginUserController } from "../controllers/usersController";
+import { UserRegisterDTO, UserLoginDTO } from "../dtos/UserDTO";
 
-const usersRouter = Router();
+const userRouter: Router = Router()
 
-usersRouter.get('/', (req: Request, res: Response) => getUsersController(req, res));
-usersRouter.get('/:id', (req: Request<{ id: string }>, res: Response) =>
-    getUserByIdController(req, res),
-);
-usersRouter.post(
-    '/register',
-  (req: Request  <unknown, unknown, UserRegisterDTO> , res: Response) =>
-    registerUserController(req, res),
-);
+userRouter.get("/", (req:Request, res:Response): Promise<void> => getUsersControllers(req,res))
+userRouter.get("/:id", (req:Request<{id: string}>, res:Response): Promise<void> => getUserByIdController(req,res))
+userRouter.post("/register", (req:Request< unknown , unknown, UserRegisterDTO>, res:Response) => registerUserController(req,res))
+userRouter.post("/login", (req:Request< unknown , unknown, UserLoginDTO>, res:Response) => LoginUserController(req,res))
 
-export default usersRouter
+export default userRouter   
+

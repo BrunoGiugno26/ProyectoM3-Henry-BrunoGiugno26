@@ -1,25 +1,30 @@
-import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn } from "typeorm";
+import { Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { Status } from "../interfaces/AppointmentInterface";
+import { User } from "./User.entity";
 
-@Entity("appointments")
-export class Appointment {
+@Entity('appointments')
+export class Appointment{
+    
     @PrimaryGeneratedColumn()
-    id: number;
+    id: number
+    
+    @Column({type:'date', nullable: false})
+    date: Date
 
-    @Column({ type: "date", nullable: false })
-    date: Date;
+    @Column({type:'varchar', length: 5, nullable:false})
+    time: string
 
-    @Column({ type: "time", nullable: false })
-    time: string;
 
-    @Column({ type: "timestamp", nullable: false })
-    fechaHoraTurno: Date;
+    @Column({ type: 'varchar', length:10, nullable:false,default: Status.active})
+    status: Status
 
-  @Column({ type: "integer" }) // Podría ser la clave foránea a User, pero sin la relación definida
-    userId: number;
+    @ManyToOne(()=>User, user => user.appointments, {nullable:false})
+    @JoinColumn()
+    user: User
 
     @CreateDateColumn()
-    fechaCreacion: Date;
+    createAt?: Date
 
     @UpdateDateColumn()
-    updatedAt: Date;
+    updateAt?: Date
 }

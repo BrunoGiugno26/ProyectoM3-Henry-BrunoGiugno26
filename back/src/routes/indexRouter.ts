@@ -1,13 +1,13 @@
-import { Router } from 'express';
-import usersRouter from './usersRouter';
-import appointmentsRouter from './appointmentsRouter';
+import { Request, Response, Router } from "express";
+import { getUsersControllers, getUserByIdController,registerUserController,LoginUserController } from "../controllers/usersController";
+import { UserRegisterDTO, UserLoginDTO } from "../dtos/UserDTO";
 
-const router = Router();
+const userRouter: Router = Router()
 
-// Montar el enrutador de usuarios en la ruta /users
-router.use('/users', usersRouter);
+userRouter.get("/", (req:Request, res:Response): Promise<void> => getUsersControllers(req,res))
+userRouter.get("/:id", (req:Request<{id: string}>, res:Response): Promise<void> => getUserByIdController(req,res))
+userRouter.post("/register", (req:Request< unknown , unknown, UserRegisterDTO>, res:Response) => registerUserController(req,res))
+userRouter.post("/login", (req:Request< unknown , unknown, UserLoginDTO>, res:Response) => LoginUserController(req,res))
 
-// Montar el enrutador de citas en la ruta /appointments
-router.use('/appointments', appointmentsRouter);
+export default userRouter   
 
-export default router;

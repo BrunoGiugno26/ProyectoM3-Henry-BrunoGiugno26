@@ -1,69 +1,70 @@
-import { Request, Response } from 'express';
-import { UserRegisterDTO } from '../dtos/UserDTO';
-import { createUser, getUserByIdService, getUsersService } from '../services/userService';
+import { Request, Response } from "express"
+import { UserDTO, UserLoginDTO, UserRegisterDTO } from "../dtos/UserDTO"
+import { getUserByIdService, getUserService, loginUserService, registerUserService } from "../services/userService"
+import { User } from "../entities/User.entity"
+import { PostgresError } from "../interfaces/PostgresErrorinterface"
 
-export const getUsersController = async (req: Request, res: Response): Promise<void> => {
-  try {
-    const users = await getUsersService();
-    res.status(200).json({
-      msg: 'Obtener el listado de todos los usuarios',
-      data: users,
-    });
-  } catch (error: unknown) {
-    console.error(error);
-    let errorMessage = 'Error desconocido';
-    if (error instanceof Error) {
-      errorMessage = error.message;
+export const getUsersControllers = async (req: Request,res: Response):Promise<void> =>{
+    try{
+        const users:UserDTO[] = await getUserService()
+        res.status(200).json({
+        msg:"Obtener el listado de todos los usuarios",
+        data: users
+    })  
+    } catch (error){
+        res.status(500).json({
+        msg: "Ocurrio un error",
+        error:error instanceof Error ? error.message : "Error desconocido"
+        })
     }
-    res.status(500).json({
-      msg: 'Ocurrió un error',
-      error: errorMessage,
-    });
-  }
-};
+}
 
-export const getUserByIdController = async (req: Request, res: Response): Promise<void> => {
-  const { id } = req.params;
-  try {
-    const user = await getUserByIdService(parseInt(id));
-    res.status(200).json({
-      msg: 'Obtener el detalle de un usuario específico',
-      data: user,
-    });
-  } catch (error: unknown) {
-    console.error(error);
-    let errorMessage = 'Error desconocido';
-    if (error instanceof Error) {
-      errorMessage = error.message;
+export const getUserByIdController = async (req: Request<{id:string }>,res: Response):Promise<void> =>{
+    try{
+        const userFound:UserDTO | undefined = await getUserByIdService(parseInt(req.params.id,10))
+        
+        res.status(200).json({
+        msg:"Obtener el detalle de un usuario específico",
+        data: userFound
+    })  
+    } catch (error){
+        res.status(404).json({
+        msg: "Ocurrio un error",
+        error:error instanceof Error ? error.message : "Error desconocido"
+        })
     }
-    res.status(500).json({
-      msg: 'Ocurrió un error',
-      error: errorMessage,
-    });
-  }
-};
+}
+export const registerUserController = async(req:Request< unknown , unknown, UserRegisterDTO>,res: Response):Promise<void> =>{
 
-export const registerUserController = async (
-  req: Request<unknown, unknown, UserRegisterDTO>,
-  res: Response
-): Promise<void> => {
-  try {
-    const newUser = await createUser(req.body);
-    res.status(201).json({
-      msg: 'Usuario registrado exitosamente',
-      data: newUser,
-    });
-  } catch (error: unknown) {
-    console.error(error);
-    let errorMessage = 'Error desconocido';
-    if (error instanceof Error) {
-      errorMessage = error.message;
+    try{
+        const newUser: User = await registerUserService(req.body)
+        res.status(201).json({
+            msg: "Registro de un nuevo usuario",
+            data: newUser
+        })
+    }catch(error) {        
+
+        const err = error as PostgresError
+
+        res.status(400).json({
+            msg:"ocurrio un error",
+            error: error  instanceof Error ? err.detail ? err.detail : err.message : 'error desconocido'
+        })
     }
-    res.status(500).json({
-      msg: 'Ocurrió un error',
-      error: errorMessage,
-    });
-  }
-};
+}
+export const LoginUserController = async(req:Request< unknown , unknown, UserLoginDTO>,res: Response):Promise<void> =>{
 
-// No implementamos loginUserController por ahora
+    try{
+        const user : User | null = await loginUserService(req.body)
+        res.status(200).json({
+            msg: "Login del usuario a la aplicación",
+            login: true,
+            user
+        })
+    }catch(error) {
+        res.status(400).json({
+            msg:"ocurrio un error",
+            error: error instanceof Error ? error.message : "Error desconocido"
+        })
+    }
+}

@@ -1,54 +1,47 @@
-import { IAppointment, Status } from '../interfaces/AppointmentInterface';
-import { AppointmentRegisterDTO } from '../dtos/AppointmentsDTO'; // Asegúrate de tener este DTO
-import { getUserByIdService } from './userService'; // Importamos el servicio de usuarios
+import { AppointmentRegisterDTO } from "../dtos/AppointmentsDTO";
+import { Appointment } from "../entities/Appointment.Entity";
+import { Status } from "../interfaces/AppointmentInterface";
+import { AppointmentRepository } from "../repositories/Appointment.repository";
+import { CustomError } from "../utils/customError";
+import { getUserByIdService } from "./userService";
 
-const appointments: IAppointment[] = [];
-let identificador: number = 1;
-
-export const getAppointmentsService = async (): Promise<IAppointment[]> => {
-    return appointments;
-};
-
-export const getAppointmentByIdService = async (id: number): Promise<IAppointment | undefined> => {
-    const appointmentFound: IAppointment | undefined = appointments.find(appointment => appointment.id === id);
-    if (!appointmentFound) throw new Error(`El turno con id ${id} no fue encontrado`);
-    return appointmentFound;
-};
-
-export const registerAppointmentService = async (appointmentRegisterDTO: AppointmentRegisterDTO): Promise<IAppointment> => {
-  // 1. Verificar si el usuario existe
-    await getUserByIdService(appointmentRegisterDTO.user_id);
-
-  // 2. Verificar si ya existe un turno para el mismo usuario, fecha y hora
-    const appointmentFound = appointments.find(
-    (app) =>
-        app.userId === appointmentRegisterDTO.user_id &&
-        app.date.getTime() === new Date(appointmentRegisterDTO.date).getTime() &&
-        app.time === appointmentRegisterDTO.time
-);
-
-if (appointmentFound) {
-    throw new Error('Ya existe un turno para el usuario en la fecha y hora especificadas.');
+export const getAppointmentService = async():Promise<Appointment[]>=> {
+    const appointments:Appointment[] = await AppointmentRepository.find()
+    if(appointments.length === 0 ) throw new CustomError(404,`No hay citas registradas`)
+    return appointments 
 }
 
-  // 3. Crear el nuevo turno
-const newAppointment: IAppointment = {
-    id: identificador,
-    date: new Date(appointmentRegisterDTO.date),
-    time: appointmentRegisterDTO.time,
-    userId: appointmentRegisterDTO.user_id,
-    status: Status.active,
-};
+export const getAppointmenTByIdService = async(id:number):Promise<Appointment>=>{
+    
+    const appointmentFound =  await AppointmentRepository.findOne({
+        where:{
+            id
+        }
+    })
+    if (!appointmentFound) throw Error(`la cita con id : ${id} no fue encontrada`)
+    return appointmentFound
+}
+export const registerAppointmentService = async(appointment:AppointmentRegisterDTO):Promise<Appointment> => {
+    await getUserByIdService(appointment.userId)
+    AppointmentRepository.validateAllowAppointments(appointment.date, appointment.time)
+    await AppointmentRepository.validateExistingAppointments(appointment.userId, appointment.date, appointment.time)
 
-appointments.push(newAppointment);
-    identificador++;
-    return newAppointment;
-};
-
-export const cancelAppointmentService = async (id: number): Promise<IAppointment | undefined> => {
-    const appointmentFoundIndex = appointments.findIndex(appointment => appointment.id === id);
-    if (appointmentFoundIndex === -1) throw new Error(`El turno con id ${id} no fue encontrado`);
-
-    appointments[appointmentFoundIndex].status = Status.cancelled;
-    return appointments[appointmentFoundIndex];
-};
+    const newAppointment = AppointmentRepository.create({
+        date:appointment.date,
+        time:appointment.time,
+        user:{
+            id:appointment.userId
+        }
+    })
+    return await AppointmentRepository.save(newAppointment)
+}
+export const cancelAppointmentService = async(id: number): Promise<void> =>{
+    const appointmentFound = await AppointmentRepository.findOne({
+        where:{
+            id
+        }
+    })
+    if(!appointmentFound) throw new CustomError(400,`La cita con id ${id} no existe `)
+    appointmentFound.status = Status.cancelled
+    await AppointmentRepository.save(appointmentFound)
+}

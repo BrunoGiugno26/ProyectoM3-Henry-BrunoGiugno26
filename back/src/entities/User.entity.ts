@@ -1,30 +1,36 @@
-import { Column, CreateDateColumn, Entity, OneToOne, PrimaryGeneratedColumn, UpdateDateColumn, JoinColumn } from "typeorm";
-import { Credential } from "./Credential.Entity"; // Asegúrate de la ruta correcta
+import { Column, CreateDateColumn, Entity, JoinColumn, OneToMany, OneToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm"
+import { Credential } from "./Credential.Entity"
+import { Appointment } from "./Appointment.Entity"
 
 @Entity("users")
-export class User {
+export class User{
+    
     @PrimaryGeneratedColumn()
-    id: number;
-
-    @Column({ type: "varchar", length: 100, nullable: false })
-    name: string;
-
-    @Column({ type: "varchar", length: 100, nullable: false, unique: true })
-    email: string;
-
-    @Column({ type: "date", nullable: false })
-    birthDate: Date;
-
-    @Column({ type: "integer", nullable: false, unique: true })
-    dni: number;
-
-    @OneToOne(() => Credential, (credential) => credential.user, { cascade: true })
-    @JoinColumn({ name: "credentialsId" })
-    credential: Credential;
+    id:number
+    
+    @Column({type:'varchar', length:100, nullable:false})
+    name:string
+    
+    @Column({type:'varchar', length:100, nullable:false, unique:true})
+    email:string
+    
+    @Column({type:"date", nullable:false})
+    birthdate:Date
+    
+    @Column({type:'integer', nullable:false, unique:true})
+    nDni: number
+    
+    @OneToOne( () => Credential, {cascade: true} )
+    @JoinColumn()
+    credentials: Credential
+    
+    @OneToMany(()=> Appointment, (appointment) => appointment.user)
+    appointments: Appointment[]
 
     @CreateDateColumn()
-    createdAt: Date;
-
+    createAt?: Date
+    
     @UpdateDateColumn()
-    updatedAt: Date;
+    updateAt?: Date
+
 }

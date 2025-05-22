@@ -1,6 +1,5 @@
-export interface AppointmentRegisterDTO {
-date: string; 
-time: string;   
-estado: string;
-user_id: number;
+export interface AppointmentRegisterDTO{
+    date: Date
+    time: string
+    userId: number
 }

@@ -1,38 +1,48 @@
-import { ICredential } from "../interfaces/CredentialInterface"
-import bcrypt from "bcryptjs"
+import { CredentialModel } from "../config/dataSource";
+import { Credential } from "../entities/Credential.Entity";
+import bcrypt from "bcryptjs";
+import { CustomError } from "../utils/customError";
+import { EntityManager } from "typeorm";
 
-const credentials : ICredential[] = [];
+const crypPass = async (text: string): Promise<string> => {
+    const saltRounds = 10;
+    const hash = await bcrypt.hash(text, saltRounds);
+    return hash;
+}
 
-let identificador :number = 1;
+const checkUserExist = async (username:string): Promise<void> => {
+    const usernameFound: Credential |  null = await CredentialModel.findOne({
+        where: {
+            username
+        }
+    })
+    if (usernameFound) throw Error(`El usuario con username ${username} ya existe, intente con otro nombre de usuario`)
+}
 
-const cryptPassword = async (text:string): Promise<string> => {
-        const saltRounds = 10;
-        const hash = bcrypt.hashSync(text,saltRounds);
-        return hash;
-};
+export const checkUserCredentials = async (username: string, password: string): Promise<Credential> => {
+    const CredentialFound: Credential |  null = await CredentialModel.findOne({
+        where: {
+            username
+        }
+    })
+    if (!CredentialFound){ 
+        throw new CustomError(400, 'Credenciales incorrectas');
+    }
+    const coincide = await bcrypt.compare(password, CredentialFound.password);
+    if (coincide) {
+        return CredentialFound;
+    } else {
+        throw new CustomError(400, 'Credenciales incorrectas');
+    }
+}
 
-const checkUserExist = (username: string): void => {
-    const usernameFound: ICredential | undefined = credentials.find(cred => cred.username === username);
-    if (usernameFound) throw new Error(`El usuario con username ${username} ya existe, intente con otro nombre de usuario`);
-};
-
-export const crearCredencial = async (username: string, password: string): Promise<number> => {
-    checkUserExist(username);
-    const hashedPassword = await cryptPassword(password);
-    const credential: ICredential = {
-    id: identificador,
+export const getCredentialService = async (entityManager: EntityManager, username:string, password:string): Promise <Credential> =>{
+    await checkUserExist(username)
+    const hashedPassword = await crypPass(password);
+    
+    const newCredential =  entityManager.create(Credential, {
     username,
-    password: hashedPassword
-};
-credentials.push(credential);
-    identificador++;
-    return credential.id;
-};
-
-export const validarCredencial = async (username: string, password: string): Promise<number | undefined> => {
-    const usernameFound: ICredential | undefined = credentials.find(cred => cred.username === username);
-    if (!usernameFound) return undefined;
-    const passwordMatch = bcrypt.compareSync(password, usernameFound.password);
-    if (passwordMatch) return usernameFound.id;
-    return undefined;
-};
+    password:hashedPassword
+    })
+    return await entityManager.save(newCredential)
+}
