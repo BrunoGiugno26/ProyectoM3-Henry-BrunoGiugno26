@@ -1,0 +1,35 @@
+.contenedor {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px;
+    background-color: #fef9f4;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+.contenedorH1 {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.contenedorH1 h1 {
+    font-size: 2.3rem;
+    color: #8a5c3e;
+    font-family:Verdana, Geneva, Tahoma, sans-serif;
+    border-bottom: 2px solid #c29d7b;
+    display: inline-block;
+    padding-bottom: 8px;
+}
+
+.containerTurnos {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.emptyMessage {
+    text-align: center;
+    color: #a8a8a8;
+    font-size: 1.1rem;
+    margin-top: 20px;
+}

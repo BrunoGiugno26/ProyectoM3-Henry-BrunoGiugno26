@@ -1,0 +1,60 @@
+.appointmentCard {
+    background-color: #fff8f0;
+    border-left: 6px solid #c29d7b;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 16px 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: transform 0.2s ease;
+}
+
+.appointmentCard:hover {
+    transform: translateY(-4px);
+}
+
+.appointmentHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed #c29d7b;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+.appointmentHeader h3 {
+    font-size: 1.2rem;
+    color: #3e3e3e;
+}
+
+.statusActive {
+    background-color: #d1f7c4;
+    color: #2e7d32;
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.statusInactive {
+    background-color: #f8d7da;
+    color: #842029;
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.appointmentDetails p {
+    margin: 6px 0;
+    font-size: 0.95rem;
+    color: #5c5c5c;
+}
+
+.appointmentDetails strong {
+    color: #7c4b2c;
+}
+
+.appointmentDetails span {
+    margin-left: 4px;
+}
