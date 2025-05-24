@@ -1,0 +1,16 @@
+.app-background-container {
+  background-image: url('./assets/fondoPeluqueria.png'); /* Ruta relativa desde App.css */
+  background-size: cover; /* La imagen cubrirá todo el contenedor */
+  background-position: center center; /* La imagen se centrará */
+  background-repeat: no-repeat; /* La imagen no se repetirá */
+  background-attachment: fixed; /* Opcional: el fondo se queda fijo al hacer scroll */
+  min-height: 100vh; /* Asegura que el contenedor tenga al menos el 100% de la altura de la ventana */
+  width: 100vw; /* Asegura que ocupe todo el ancho de la ventana */
+}
+
+
+body, html {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; 
+}

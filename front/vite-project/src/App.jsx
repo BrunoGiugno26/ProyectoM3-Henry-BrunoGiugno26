@@ -5,10 +5,11 @@ import MisTurnos from './views/MisTurnos/MisTurnos';
 
 function App() {
   return (
-    <>
+    <div className= "app-background-container">
       <Home />
       <MisTurnos/>
-    </>
+    </div>
+    
   );
 }
 

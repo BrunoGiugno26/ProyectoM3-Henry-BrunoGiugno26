@@ -1,6 +1,6 @@
 .appointmentCard {
     background-color: #fff8f0;
-    border-left: 6px solid #c29d7b;
+    border-left: 6px solid #be82c0;
     border-radius: 12px;
     padding: 20px;
     margin: 16px 0;
@@ -17,19 +17,19 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px dashed #c29d7b;
+    border-bottom: 1px dashed #4a4a49;
     padding-bottom: 10px;
     margin-bottom: 10px;
 }
 
 .appointmentHeader h3 {
     font-size: 1.2rem;
-    color: #3e3e3e;
+    color: #292727;
 }
 
 .statusActive {
-    background-color: #d1f7c4;
-    color: #2e7d32;
+     background-color: #d1f7c4; /* Este es el verde claro que puse */
+    color: #2e7d32; 
     padding: 4px 8px;
     border-radius: 20px;
     font-size: 0.85rem;
@@ -52,7 +52,7 @@
 }
 
 .appointmentDetails strong {
-    color: #7c4b2c;
+    color: #a25d99;
 }
 
 .appointmentDetails span {

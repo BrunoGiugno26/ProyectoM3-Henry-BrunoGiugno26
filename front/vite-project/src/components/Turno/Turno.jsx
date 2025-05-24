@@ -7,7 +7,7 @@ return (
     <div className={Styles.appointmentCard}>
     <div className={Styles.appointmentHeader}>
         <h3>Turno #{id}</h3>
-        <span className={status === 'Active' ? Styles.statusActive : Styles.statusInactive}>
+        <span className={status === 'active' ? Styles.statusActive : Styles.statusInactive}>
         {status}
         </span>
     </div>
