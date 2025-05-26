@@ -1,9 +1,13 @@
+/* front/vite-project/src/components/AppointmentCard/AppointmentCard.module.css */
+
 .appointmentCard {
     background-color: #fff8f0;
     border-left: 6px solid #be82c0;
     border-radius: 12px;
     padding: 20px;
-    margin: 16px 0;
+    /* CAMBIO CLAVE: Revertir a width: 850px; y añadir margin: 0 auto; para centrarla. */
+    width: 850px; /* Volvemos al ancho fijo que te gustaba para la tarjeta individual. */
+    margin: 16px auto; /* 16px arriba/abajo, 'auto' a los lados para centrarla. */
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     transition: transform 0.2s ease;
@@ -28,8 +32,8 @@
 }
 
 .statusActive {
-     background-color: #d1f7c4; /* Este es el verde claro que puse */
-    color: #2e7d32; 
+    background-color: #d1f7c4; /* Este es el verde claro que puse */
+    color: #2e7d32;
     padding: 4px 8px;
     border-radius: 20px;
     font-size: 0.85rem;

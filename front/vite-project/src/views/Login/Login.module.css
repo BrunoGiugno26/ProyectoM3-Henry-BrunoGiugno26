@@ -1,0 +1,113 @@
+/* front/vite-project/src/views/Register/Register.module.css */
+
+.formContainer {
+  /* Inspirado en Turno.module.css para el contenedor, pero con el color del Navbar */
+  background-color: rgba(109, 44, 102, 0.9); /* Fondo del Navbar, ligeramente transparente */
+  border-left: 6px solid #be82c0; /* Barra lateral del color de Turno */
+  border-radius: 12px; /* Bordes redondeados como Turno.module.css */
+  padding: 30px;
+  margin: 20px; /* Margen para separación visual */
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3); /* Sombra más notable */
+  width: 100%;
+  max-width: 420px; /* Un poco más ancho para formularios más grandes */
+  box-sizing: border-box;
+  color: #f9f5f0; /* Texto claro para el fondo oscuro */
+}
+
+.formContainer h2 {
+  text-align: center;
+  color: #f9f5f0; /* Color de texto de Navbar */
+  margin-bottom: 30px;
+  font-size: 2.2em;
+  font-weight: 600; /* Igual que en Navbar */
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+  font-family: 'Verdana', 'Geneva', 'Tahoma', sans-serif; /* Fuente de Navbar para títulos */
+}
+
+.formGroup {
+  margin-bottom: 20px;
+}
+
+.formGroup label {
+  display: block;
+  margin-bottom: 8px;
+  color: #f9f5f0; /* Texto claro */
+  font-weight: bold;
+  font-size: 1em;
+}
+
+.formGroup input[type="text"],
+.formGroup input[type="email"],
+.formGroup input[type="date"],
+.formGroup input[type="password"] {
+  width: calc(100% - 24px); /* Ancho menos padding */
+  padding: 12px;
+  border: 1px solid #a25d99; /* Borde sutil del color de `strong` en Turno */
+  border-radius: 8px;
+  font-size: 1em;
+  box-sizing: border-box;
+  background-color: #fff8f0; /* Fondo de input como el de Turno.module.css */
+  color: #292727; /* Texto oscuro en los inputs */
+  transition: border-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.formGroup input:focus {
+  border-color: #c920ef; /* Color de hover de Navbar */
+  box-shadow: 0 0 0 4px rgba(201, 32, 239, 0.3); /* Sombra suave */
+  outline: none;
+}
+
+.formButton {
+  width: 100%;
+  padding: 14px 20px;
+  background-color: #c920ef; /* Color de hover de Navbar para el botón principal */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1em;
+  font-weight: 600; /* Seminegrita como Navbar */
+  cursor: pointer;
+  transition: background-color 0.3s ease-in-out, transform 0.1s ease-in-out;
+  font-family: 'Verdana', 'Geneva', 'Tahoma', sans-serif; /* Fuente de Navbar */
+  margin-top: 10px; /* Un poco de espacio arriba */
+}
+
+.formButton:hover {
+  background-color: #a318c5; /* Tono más oscuro al pasar el mouse */
+  transform: translateY(-2px);
+}
+
+.formButton:disabled {
+  background-color: rgba(201, 32, 239, 0.5); /* Más suave cuando deshabilitado */
+  cursor: not-allowed;
+  transform: translateY(0);
+}
+
+.errorMessage {
+  color: #FFCDD2; /* Rojo más suave para el fondo oscuro */
+  background-color: rgba(229, 57, 53, 0.8); /* Un rojo oscuro con opacidad */
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.8em;
+  margin-top: 6px;
+  display: inline-block; /* Para el padding y border-radius */
+  font-weight: bold;
+}
+
+/* Media query para dispositivos más pequeños */
+@media (max-width: 768px) {
+  .formContainer {
+    padding: 25px;
+    margin: 15px;
+    max-width: 90%; /* Ajuste para móviles */
+  }
+  .formContainer h2 {
+    font-size: 2em;
+  }
+  .formGroup input {
+    padding: 10px;
+  }
+  .formButton {
+    padding: 12px;
+  }
+}

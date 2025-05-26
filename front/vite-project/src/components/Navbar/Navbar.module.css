@@ -1,18 +1,25 @@
+/* front/vite-project/src/components/Navbar/Navbar.module.css */
+
 .navbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 10px 20px;
-    background-color: #6d2c66; 
-    border-radius: 10px;
+    background-color: #6d2c66;
     color: white;
-    /* width: 100%;  <-- Comentamos o eliminamos esto para usar márgenes */
-    box-sizing: border-box;
-    margin-top: 3px;
-    margin-left: 50px; 
-    margin-right: 50px; 
-    width: calc(100% - 100px);
+    /* --- MODIFICACIONES AQUÍ PARA FIJAR LA NAVBAR --- */
+    position: fixed; /* Fija la posición de la barra de navegación */
+    top: 0;          /* La posiciona en la parte superior */
+    left: 0;         /* La posiciona al inicio de la izquierda */
+    width: 100%;     /* Ocupa todo el ancho de la ventana */
+    z-index: 1000;   /* Asegura que esté por encima de otros elementos */
+    /* --- FIN DE MODIFICACIONES --- */
+
+    border-radius: 0px; /* Cambiado a 0 para que ocupe todo el ancho sin bordes redondeados */
+    box-sizing: border-box; /* Mantenemos para que padding y border no afecten el width */
 }
+
+/* El resto de tus estilos (.navList, .navList li a, .navList li a:hover, .img) pueden quedar igual */
 .navList {
     list-style: none;
     display: flex;
