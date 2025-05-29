@@ -36,43 +36,40 @@ export default function AgendarTurno({ setRefreshAppointments }) {
         }
     }, [navigate]);
 
+    // --- FUNCIÓN VALIDATE MODIFICADA ---
     const validate = (data) => {
         const newErrors = {};
         const now = new Date();
-        const today = now.toISOString().split('T')[0];
-        const currentHour = now.getHours().toString().padStart(2, '0');
-        const currentMinute = now.getMinutes().toString().padStart(2, '0');
-        const currentTime = `${currentHour}:${currentMinute}`;
+        const today = now.toISOString().split('T')[0]; // Fecha actual YYYY-MM-DD
 
+        // Validaciones básicas de campos obligatorios
         if (!data.date) {
             newErrors.date = 'La fecha es obligatoria.';
         }
         if (!data.time) {
             newErrors.time = 'La hora es obligatoria.';
         }
-        // ELIMINADO: Validación de description
-        // if (!data.description || data.description.trim() === '') {
-        //     newErrors.description = 'La descripción es obligatoria.';
-        // }
 
+        // Validación: Fecha no puede ser pasada (MANTENER ESTA VALIDACIÓN BÁSICA)
         if (data.date && data.date < today) {
             newErrors.date = 'No puedes agendar turnos en fechas pasadas.';
         }
 
-        if (data.date === today && data.time && data.time < currentTime) {
-            newErrors.time = 'No puedes agendar turnos sin 24h de aticipación';
-        }
-
+        // Validación: Restringir fechas futuras demasiado lejanas (MANTENER ESTA VALIDACIÓN BÁSICA)
         const maxDate = new Date();
-        maxDate.setFullYear(now.getFullYear() + 1);
+        maxDate.setFullYear(now.getFullYear() + 1); // Turnos hasta 1 año en el futuro
         const maxDateString = maxDate.toISOString().split('T')[0];
 
         if (data.date && data.date > maxDateString) {
             newErrors.date = `No puedes agendar turnos más allá del ${new Date(maxDateString).toLocaleDateString('es-ES')}.`;
         }
         
+        // --- ELIMINADAS LAS VALIDACIONES DE 24 HORAS Y RANGO HORARIO COMERCIAL DEL FRONTEND ---
+        // Esas validaciones ahora son responsabilidad exclusiva del backend.
+
         return newErrors;
     };
+    // --- FIN DE LA FUNCIÓN VALIDATE MODIFICADA ---
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -84,13 +81,15 @@ export default function AgendarTurno({ setRefreshAppointments }) {
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-        const validationErrors = validate(turnoData);
+        const validationErrors = validate(turnoData); // Ejecuta validaciones básicas del frontend para mostrar mensajes
         setErrors(validationErrors);
 
+        // --- MANEJO DE ENVÍO MODIFICADO ---
+        // La petición SIEMPRE se envía al backend si las validaciones BÁSICAS del frontend pasan.
+        // Si las validaciones BÁSICAS (campos vacíos, fechas pasadas, fechas muy lejanas) NO pasan,
+        // el frontend detiene la petición aquí, mostrando el error correspondiente.
         if (Object.keys(validationErrors).length === 0) { 
             try {
-                // MODIFICADO: Solo envía date, time y userId
-                // Ya no necesitamos desestructurar 'description' porque no está en turnoData
                 const response = await axios.post('http://localhost:3000/appointments/schedule', {
                     date: turnoData.date,
                     time: turnoData.time,
@@ -104,10 +103,13 @@ export default function AgendarTurno({ setRefreshAppointments }) {
 
                 navigate('/misturnos'); 
                 
-                // MODIFICADO: Limpia el formulario sin description
                 setTurnoData({ date: '', time: '', userId: turnoData.userId });
             } catch (error) {
-                console.error('Error al agendar el turno:', error.response?.data || error.message);
+                // Este catch atrapará el error si el backend RECHAZA la petición
+                // (ej. por validación de rango horario o 24h de anticipación).
+                console.error('Error al agendar el turno (desde backend):', error.response?.data || error.message);
+                
+                // Muestra el alert al usuario con el error que viene del backend.
                 if (error.response && error.response.data && error.response.data.message) {
                     alert(`Error al agendar el turno: ${error.response.data.message}`);
                 } else {
@@ -115,9 +117,11 @@ export default function AgendarTurno({ setRefreshAppointments }) {
                 }
             }
         } else {
+            // Si las validaciones BÁSICAS del frontend fallan, se muestra este alert.
             alert('Por favor, corrige los errores en el formulario antes de agendar.');
         }
     };
+    // --- FIN DEL MANEJO DE ENVÍO MODIFICADO ---
 
     return (
         <div className={Styles.container}>
