@@ -1,0 +1,59 @@
+/* front/vite-project/src/components/NotFound/NotFound.module.css */
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 90px); /* Ajusta para que ocupe casi toda la pantalla */
+    text-align: center;
+    background-color: #282c34; /* Fondo oscuro */
+    color: #a8a8a8; /* Texto gris claro */
+    padding: 20px;
+}
+
+.title {
+    font-size: 8em; /* Tamaño grande para el 404 */
+    color: #e0e0e0; /* Color claro */
+    margin-bottom: 20px;
+    font-weight: bold;
+    text-shadow: 4px 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.message {
+    font-size: 1.8em;
+    color: #bdbdbd;
+    margin-bottom: 30px;
+}
+
+.homeButton {
+    background-color: #c920ef; /* Color similar a tu Navbar/botón CTA */
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: 600;
+    text-decoration: none; /* Quita el subrayado del enlace */
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.homeButton:hover {
+    background-color: #a318c5;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Media Queries para responsividad */
+@media (max-width: 768px) {
+    .title {
+        font-size: 6em;
+    }
+    .message {
+        font-size: 1.4em;
+    }
+    .homeButton {
+        padding: 10px 20px;
+        font-size: 1em;
+    }
+}

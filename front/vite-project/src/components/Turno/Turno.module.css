@@ -1,22 +1,40 @@
-/* front/vite-project/src/components/AppointmentCard/AppointmentCard.module.css */
+/* front/vite-project/src/components/Turno/Turno.module.css */
 
+/* --- Estilos para la tarjeta de turno en general --- */
 .appointmentCard {
     background-color: #fff8f0;
-    border-left: 6px solid #be82c0;
+    border-left: 6px solid #be82c0; /* Un color morado suave como el de tus formularios */
     border-radius: 12px;
     padding: 20px;
-    /* CAMBIO CLAVE: Revertir a width: 850px; y añadir margin: 0 auto; para centrarla. */
-    width: 850px; /* Volvemos al ancho fijo que te gustaba para la tarjeta individual. */
-    margin: 16px auto; /* 16px arriba/abajo, 'auto' a los lados para centrarla. */
+    width: 850px; /* Ancho fijo para la tarjeta individual */
+    margin: 16px auto; /* 16px arriba/abajo, 'auto' a los lados para centrarla */
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    transition: transform 0.2s ease;
+    transition: transform 0.2s ease, opacity 0.3s ease; /* Añadida transición para opacidad */
+    position: relative; /* Para posicionar elementos relativos a la tarjeta */
 }
 
 .appointmentCard:hover {
     transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
 }
 
+/* --- Estilos para la tarjeta cuando el turno está CANCELADO --- */
+.cancelledCard {
+    background-color: #e0e0e0; /* Un gris claro para el fondo */
+    opacity: 0.7; /* Ligeramente transparente para indicar inactividad */
+    text-decoration: line-through; /* Tachar todo el texto de la tarjeta */
+    border-color: #a0a0a0; /* Borde gris más oscuro */
+    box-shadow: none; /* Quitar la sombra para que se vea "desactivado" */
+    pointer-events: none; /* Deshabilita interacciones de click/hover en toda la tarjeta */
+}
+
+.cancelledCard:hover {
+    transform: translateY(0); /* Evita el efecto de hover en tarjetas canceladas */
+    box-shadow: none;
+}
+
+/* --- Estilos para el encabezado de la tarjeta --- */
 .appointmentHeader {
     display: flex;
     justify-content: space-between;
@@ -31,15 +49,18 @@
     color: #292727;
 }
 
+/* --- Estilos para el SPAN del estado "active" --- */
 .statusActive {
-    background-color: #d1f7c4; /* Este es el verde claro que puse */
-    color: #2e7d32;
+    background-color: #d1f7c4; /* Verde claro */
+    color: #2e7d32; /* Verde oscuro */
     padding: 4px 8px;
     border-radius: 20px;
     font-size: 0.85rem;
     font-weight: 600;
 }
 
+/* --- Estilos para el SPAN del estado "inactive" (si lo usas, si no, puedes quitarlo) --- */
+/* Tu código anterior tenía statusInactive, pero si solo usas 'active' y 'cancelled', este no es necesario */
 .statusInactive {
     background-color: #f8d7da;
     color: #842029;
@@ -49,6 +70,17 @@
     font-weight: 600;
 }
 
+/* --- Estilos para el SPAN del estado "cancelled" --- */
+.statusCancelled {
+    background-color: #ffcdd2; /* Rojo claro para el fondo del estado */
+    color: #c62828; /* Rojo oscuro para el texto del estado */
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* --- Estilos para los detalles del turno (fecha, hora, descripción) --- */
 .appointmentDetails p {
     margin: 6px 0;
     font-size: 0.95rem;
@@ -56,9 +88,72 @@
 }
 
 .appointmentDetails strong {
-    color: #a25d99;
+    color: #a25d99; /* El color morado/rosa que usas en labels */
 }
 
 .appointmentDetails span {
     margin-left: 4px;
 }
+
+/* --- Estilos para el BOTÓN de Cancelar --- */
+.cancelButton {
+    background-color: #dc3545; /* Rojo de peligro */
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    margin-top: 15px; /* Espacio superior */
+    width: fit-content; /* El botón solo ocupa el ancho de su contenido */
+    display: block; /* Para que margin: auto lo centre, si quieres */
+    margin-left: auto; /* Centrar el botón si width es fit-content */
+    margin-right: auto;
+}
+
+.cancelButton:hover {
+    background-color: #c82333; /* Rojo más oscuro al pasar el ratón */
+    transform: translateY(-1px);
+}
+
+.cancelButton:active {
+    background-color: #bd2130; /* Rojo aún más oscuro al presionar */
+    transform: translateY(0);
+}
+
+/* --- Estilos para el MENSAJE "Este turno ha sido cancelado." --- */
+.cancelledText {
+    color: #c62828; /* El mismo rojo oscuro del estado */
+    font-weight: bold;
+    font-size: 1rem;
+    margin-top: 15px;
+    text-align: center;
+    padding: 5px;
+    background-color: #ffebee; /* Fondo muy claro para el mensaje */
+    border-radius: 5px;
+}
+
+/* Media Queries para responsividad */
+@media (max-width: 900px) {
+    .appointmentCard {
+        width: 90%; /* Hace las tarjetas más flexibles en pantallas medianas */
+        margin: 10px auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .appointmentCard {
+        padding: 15px;
+        width: 95%; /* Se adapta a pantallas pequeñas */
+    }
+    .appointmentHeader h3 {
+        font-size: 1.1rem;
+    }
+    .cancelButton {
+        padding: 6px 12px;
+        font-size: 0.85rem;
+    }
+}
+

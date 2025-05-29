@@ -1,10 +1,12 @@
 // front/vite-project/src/views/Register/Register.jsx
-
 import { useState } from 'react';
 import axios from 'axios';
-import Styles from './Register.module.css'; // ¡IMPORTANTE: Importa los estilos aquí!
+import { useNavigate, Link } from 'react-router-dom'; // <--- ¡Asegúrate de importar Link aquí!
+import Styles from './Register.module.css'; 
 
 const Register = () => {
+    const navigate = useNavigate();
+
     const [userData, setUserData] = useState({
         name: '', email: '', birthdate: '', nDni: '', username: '', password: '',
     });
@@ -12,7 +14,7 @@ const Register = () => {
         name: '', email: '', birthdate: '', nDni: '', username: '', password: '',
     });
 
-    const validate = (input) => { /* ... tu lógica de validación ... */
+    const validate = (input) => { 
         let newErrors = {};
         for (const key in input) {
             if (typeof input[key] === 'string' && input[key].trim() === '') {
@@ -57,14 +59,14 @@ const Register = () => {
         return Object.values(newErrors).every(error => error === '');
     };
 
-    const handleChange = (event) => { /* ... tu lógica de handleChange ... */
+    const handleChange = (event) => { 
         const { name, value } = event.target;
         const newUserData = { ...userData, [name]: value, };
         setUserData(newUserData);
         validate(newUserData);
     };
 
-    const handleSubmit = async (event) => { /* ... tu lógica de handleSubmit ... */
+    const handleSubmit = async (event) => { 
         event.preventDefault();
         const isValid = validate(userData);
         if (isValid) {
@@ -79,6 +81,7 @@ const Register = () => {
                 const response = await axios.post('http://localhost:3000/users/register', dataToSend);
                 console.log('Registro exitoso:', response.data);
                 alert('¡Registro exitoso! Ya puedes iniciar sesión.');
+                navigate('/login'); // Redirect to login page after successful registration
                 setUserData({ name: '', email: '', birthdate: '', nDni: '', username: '', password: '', });
                 setErrors({});
             } catch (error) {
@@ -92,11 +95,10 @@ const Register = () => {
     const isFormValid = Object.values(userData).every(value => value !== '') && Object.values(errors).every(error => error === '');
 
     return (
-        // CAMBIO AQUÍ: Usamos Styles.formContainer
         <div className={Styles.formContainer}>
             <h2>Formulario de Registro</h2>
             <form onSubmit={handleSubmit}>
-                {/* CAMBIO AQUÍ: Usamos Styles.formGroup */}
+                {/* Input fields for name, email, nDni, birthdate, username, password */}
                 <div className={Styles.formGroup}>
                     <label htmlFor="name">Nombre:</label>
                     <input
@@ -106,7 +108,6 @@ const Register = () => {
                         value={userData.name}
                         onChange={handleChange}
                     />
-                    {/* CAMBIO AQUÍ: Usamos Styles.errorMessage */}
                     {errors.name && <p className={Styles.errorMessage}>{errors.name}</p>}
                 </div>
 
@@ -170,11 +171,16 @@ const Register = () => {
                     {errors.password && <p className={Styles.errorMessage}>{errors.password}</p>}
                 </div>
 
-                {/* CAMBIO AQUÍ: Usamos Styles.formButton */}
+                
                 <button type="submit" className={Styles.formButton} disabled={!isFormValid}>
                     Registrar
                 </button>
             </form>
+            {/* <--- ¡NUEVO CÓDIGO AQUÍ! Enlace a la página de login */}
+            <p className={Styles.loginPrompt}>
+                ¿Ya tienes una cuenta? <Link to="/login" className={Styles.loginLink}>Inicia sesión aquí</Link>
+            </p>
+            {/* Puedes añadir estilos para 'loginPrompt' y 'loginLink' en tu Register.module.css */}
         </div>
     );
 };

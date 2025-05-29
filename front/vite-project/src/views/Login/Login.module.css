@@ -1,4 +1,4 @@
-/* front/vite-project/src/views/Register/Register.module.css */
+/* front/vite-project/src/views/Login/Login.module.css */
 
 .formContainer {
   /* Inspirado en Turno.module.css para el contenedor, pero con el color del Navbar */
@@ -92,6 +92,25 @@
   margin-top: 6px;
   display: inline-block; /* Para el padding y border-radius */
   font-weight: bold;
+}
+
+.registerPrompt {
+    margin-top: 20px; /* Un poco de espacio arriba */
+    text-align: center; /* Centrar el texto */
+    font-size: 1rem; /* Tamaño de fuente normal */
+    color: #666; /* Un color de texto un poco más suave */
+}
+
+.registerLink {
+    color: #007bff; /* Un color azul para el enlace (típico de enlaces) */
+    text-decoration: none; /* Quitar el subrayado por defecto */
+    font-weight: bold; /* Hacer el texto del enlace más negrita */
+    transition: color 0.3s ease; /* Transición suave para el color al pasar el mouse */
+}
+
+.registerLink:hover {
+    color: #0056b3; /* Color más oscuro al pasar el mouse */
+    text-decoration: underline; /* Subrayar al pasar el mouse */
 }
 
 /* Media query para dispositivos más pequeños */

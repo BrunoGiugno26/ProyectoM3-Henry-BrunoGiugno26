@@ -1,0 +1,136 @@
+/* front/vite-project/src/views/AgendarTurno/AgendarTurno.module.css */
+
+.container {
+    /* El contenedor principal se mantendrá simple o puede heredar de App.css si centra todo */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh; /* Ajusta según necesidad, App.css ya tiene un padding-top */
+    /* background-color: #f4f7f6;  Este fondo se reemplaza por el de App.css */
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.title {
+    /* Estilo similar al h2 de Register/Login */
+    text-align: center;
+    color: #f9f5f0; /* Color de texto claro */
+    margin-bottom: 30px;
+    font-size: 2.2em; /* Tamaño consistente */
+    font-weight: 600;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+    font-family: 'Verdana', 'Geneva', 'Tahoma', sans-serif;
+}
+
+.form {
+    /* Estilo similar al .formContainer de Register/Login */
+    background-color: rgba(109, 44, 102, 0.9); /* Fondo del Navbar, ligeramente transparente */
+    border-left: 6px solid #be82c0; /* Barra lateral del color de Turno */
+    border-radius: 12px;
+    padding: 30px;
+    margin: 20px; /* Margen para separación visual */
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3); /* Sombra más notable */
+    width: 100%;
+    max-width: 420px; /* Ancho consistente con Register/Login */
+    box-sizing: border-box;
+    color: #f9f5f0; /* Texto claro para el fondo oscuro */
+    display: flex; /* Mantenido de tu original para los formGroup */
+    flex-direction: column; /* Mantenido de tu original */
+    gap: 20px; /* Mantenido de tu original */
+}
+
+.formGroup {
+    /* Consistente con Register/Login */
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.label {
+    /* Estilo similar al label de Register/Login */
+    display: block;
+    margin-bottom: 8px;
+    color: #f9f5f0; /* Texto claro */
+    font-weight: bold;
+    font-size: 1em;
+}
+
+.input {
+    /* Estilo similar a los input de Register/Login */
+    width: calc(100% - 24px); /* Ancho menos padding */
+    padding: 12px;
+    border: 1px solid #a25d99; /* Borde sutil del color de `strong` en Turno */
+    border-radius: 8px;
+    font-size: 1em;
+    box-sizing: border-box;
+    background-color: #fff8f0; /* Fondo de input como el de Turno.module.css */
+    color: #292727; /* Texto oscuro en los inputs */
+    transition: border-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.input:focus {
+    /* Consistente con Register/Login */
+    border-color: #c920ef; /* Color de hover de Navbar */
+    box-shadow: 0 0 0 4px rgba(201, 32, 239, 0.3); /* Sombra suave */
+    outline: none;
+}
+
+.error {
+    /* Consistente con Register/Login */
+    color: #FFCDD2; /* Rojo más suave para el fondo oscuro */
+    background-color: rgba(229, 57, 53, 0.8); /* Un rojo oscuro con opacidad */
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.8em;
+    margin-top: 6px;
+    display: inline-block;
+    font-weight: bold;
+}
+
+.button {
+    /* Estilo similar al .formButton de Register/Login */
+    width: 100%;
+    padding: 14px 20px;
+    background-color: #c920ef; /* Color de hover de Navbar para el botón principal */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out, transform 0.1s ease-in-out;
+    font-family: 'Verdana', 'Geneva', 'Tahoma', sans-serif;
+    margin-top: 10px;
+}
+
+.button:hover {
+    /* Consistente con Register/Login */
+    background-color: #a318c5; /* Tono más oscuro al pasar el mouse */
+    transform: translateY(-2px);
+}
+
+.button:disabled {
+    /* Consistente con Register/Login */
+    background-color: rgba(201, 32, 239, 0.5); /* Más suave cuando deshabilitado */
+    cursor: not-allowed;
+    transform: translateY(0);
+}
+
+/* Media Queries para responsividad (Copiados de Register.module.css) */
+@media (max-width: 768px) {
+    .form { /* Aplicar los estilos a .form en lugar de .formContainer */
+        padding: 25px;
+        margin: 15px;
+        max-width: 90%;
+    }
+    .title { /* Ajusta el título también */
+        font-size: 2em;
+    }
+    .input {
+        padding: 10px;
+    }
+    .button {
+        padding: 12px;
+    }
+}

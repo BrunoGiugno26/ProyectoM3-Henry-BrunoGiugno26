@@ -1,9 +1,12 @@
 // front/vite-project/src/views/Login/Login.jsx
 import { useState } from 'react';
 import axios from 'axios';
-import Styles from './Login.module.css'; // ¡IMPORTANTE: Importa los estilos aquí!
+import { useNavigate, Link } from 'react-router-dom'; // <--- ¡Importa Link aquí!
+import Styles from './Login.module.css';
 
-const Login = () => {
+const Login = ({ setUser }) => { // Asegúrate de que setUser se recibe como prop
+    const navigate = useNavigate();
+
     const [loginData, setLoginData] = useState({
         username: '',
         password: '',
@@ -14,7 +17,7 @@ const Login = () => {
         password: '',
     });
 
-    const validateLogin = (input) => { /* ... tu lógica de validación ... */
+    const validateLogin = (input) => { 
         let newErrors = {};
         if (!input.username.trim()) {
             newErrors.username = 'El nombre de usuario es requerido';
@@ -30,28 +33,35 @@ const Login = () => {
         return Object.values(newErrors).every(error => error === '');
     };
 
-    const handleChange = (event) => { /* ... tu lógica de handleChange ... */
+    const handleChange = (event) => { 
         const { name, value } = event.target;
         const newLoginData = { ...loginData, [name]: value, };
         setLoginData(newLoginData);
         validateLogin(newLoginData);
     };
 
-    const handleSubmit = async (event) => { /* ... tu lógica de handleSubmit ... */
+    const handleSubmit = async (event) => { 
         event.preventDefault();
         const isValid = validateLogin(loginData);
+
         if (isValid) {
             try {
                 const response = await axios.post('http://localhost:3000/users/login', loginData);
-                const userDataFromBackend = response.data.user;
-                if (userDataFromBackend) {
+                const userDataFromBackend = response.data.user; 
+                
+                if (userDataFromBackend && userDataFromBackend.id) { 
                     localStorage.setItem('user', JSON.stringify(userDataFromBackend));
+                    setUser(userDataFromBackend); // Actualiza el estado 'user' en App.jsx
+                    
                     console.log('Login exitoso:', userDataFromBackend);
                     alert('¡Login exitoso! Bienvenido.');
+                    
+                    navigate("/misturnos"); // Redirige al usuario a la página de Mis Turnos
+                    
                     setLoginData({ username: '', password: '', });
                     setErrors({});
                 } else {
-                    alert('Login exitoso, pero no se recibió la información del usuario.');
+                    alert('Login exitoso, pero no se recibió la información completa del usuario.');
                 }
             } catch (error) {
                 console.error('Error en el login:', error.response?.data || error.message);
@@ -61,14 +71,13 @@ const Login = () => {
             alert('Por favor, ingresa tu nombre de usuario y contraseña.');
         }
     };
+
     const isLoginFormValid = Object.values(loginData).every(value => value !== '') && Object.values(errors).every(error => error === '');
 
     return (
-        // CAMBIO AQUÍ: Usamos Styles.formContainer
         <div className={Styles.formContainer}>
             <h2>Formulario de Login</h2>
             <form onSubmit={handleSubmit}>
-                {/* CAMBIO AQUÍ: Usamos Styles.formGroup */}
                 <div className={Styles.formGroup}>
                     <label htmlFor="loginUsername">Username:</label>
                     <input
@@ -78,7 +87,6 @@ const Login = () => {
                         value={loginData.username}
                         onChange={handleChange}
                     />
-                    {/* CAMBIO AQUÍ: Usamos Styles.errorMessage */}
                     {errors.username && <p className={Styles.errorMessage}>{errors.username}</p>}
                 </div>
 
@@ -94,11 +102,15 @@ const Login = () => {
                     {errors.password && <p className={Styles.errorMessage}>{errors.password}</p>}
                 </div>
 
-                {/* CAMBIO AQUÍ: Usamos Styles.formButton */}
                 <button type="submit" className={Styles.formButton} disabled={!isLoginFormValid}>
                     Iniciar Sesión
                 </button>
             </form>
+            {/* <--- ¡NUEVO CÓDIGO AQUÍ! Enlace a la página de registro */}
+            <p className={Styles.registerPrompt}>
+                ¿No tienes una cuenta? <Link to="/register" className={Styles.registerLink}>Regístrate aquí</Link>
+            </p>
+            {/* Puedes añadir estilos para 'registerPrompt' y 'registerLink' en tu Login.module.css */}
         </div>
     );
 };

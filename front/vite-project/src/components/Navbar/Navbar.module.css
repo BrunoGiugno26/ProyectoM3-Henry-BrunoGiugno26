@@ -48,3 +48,27 @@
     width: 50px;
     height: 50px;
 }
+
+.logoutButton {
+    background-color: #dc3545; /* Color de fondo rojo (típico para acciones de "salir" o "peligro") */
+    color: white; /* Color del texto blanco */
+    padding: 8px 15px; /* Espaciado interno (arriba/abajo, izquierda/derecha) */
+    border: none; /* Sin borde */
+    border-radius: 5px; /* Bordes ligeramente redondeados */
+    cursor: pointer; /* Cambiar el cursor a una mano al pasar por encima */
+    font-size: 1rem; /* Tamaño de fuente */
+    font-weight: bold; /* Texto en negrita */
+    transition: background-color 0.3s ease, transform 0.1s ease; /* Transición suave para el color y la escala */
+    margin-left: 15px; /* Un poco de espacio a la izquierda para separarlo de otros elementos de la lista */
+    text-decoration: none; /* Asegurarse de que no haya subrayado si se convierte en link, aunque es un botón */
+}
+
+.logoutButton:hover {
+    background-color: #c82333; /* Color de fondo un poco más oscuro al pasar el mouse */
+    transform: translateY(-1px); /* Efecto ligero de "levantamiento" al pasar el mouse */
+}
+
+.logoutButton:active {
+    background-color: #bd2130; /* Color aún más oscuro al hacer clic */
+    transform: translateY(0); /* Vuelve a la posición original al hacer clic */
+}

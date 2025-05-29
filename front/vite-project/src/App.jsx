@@ -1,41 +1,93 @@
 // front/vite-project/src/App.jsx
 import './App.css';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation, useNavigate, Navigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 
-// Importa todos tus componentes de vista, asegurándote que las rutas sean correctas
-import Navbar from './components/Navbar/Navbar'; // ¡Importa la Navbar aquí!
+// Importa todos tus componentes de vista
+import Navbar from './components/Navbar/Navbar';
 import Home from './views/Home/Home';
 import Register from './views/Register/Register';
 import Login from './views/Login/Login';
-import MisTurnos from './views/MisTurnos/MisTurnos'; // Descomenta si lo tienes, o comenta si no.
-
+import MisTurnos from './views/MisTurnos/MisTurnos';
+import AgendarTurno from './views/AgendarTurno/AgendarTurno';
+import NotFound from './components/NotFound/NotFound';
 
 function App() {
-  return (
-    <div className="app-background-container">
-      {/* ACTIVIDAD 04: La Navbar se muestra en todas las vistas porque está fuera de <Routes> */}
-      <Navbar />
+    const location = useLocation();
+    const navigate = useNavigate();
 
-      {/* ACTIVIDAD 02 y 03: Aquí defines tus rutas con Routes y Route */}
-      <Routes>
-        {/* Ruta principal - para el componente Home */}
-        <Route path="/" element={<Home />} />
+    const [isNotFound, setNotFound] = useState(false);
 
-        {/* Ruta para el formulario de registro */}
-        <Route path="/register" element={<Register />} />
+    const [user, setUser] = useState(() => {
+        try {
+            const userJson = localStorage.getItem('user');
+            return userJson ? JSON.parse(userJson) : null;
+        } catch (error) {
+            console.error("Error parsing user from localStorage:", error);
+            return null;
+        }
+    });
 
-        {/* Ruta para el formulario de login */}
-        <Route path="/login" element={<Login />} />
+    // --- NUEVO ESTADO PARA CONTROLAR EL REFRESCO DE TURNOS ---
+    const [refreshAppointments, setRefreshAppointments] = useState(false); 
+    // Cuando este estado sea true, MisTurnos sabrá que debe recargar del backend.
+    // Lo ponemos en false por defecto, y se activa cuando se agende o cancele.
 
-        {/* Ruta para Mis Turnos (descomenta si tienes este componente y la ruta es correcta) */}
-        <Route path="/turnos" element={<MisTurnos />} />
+    const userId = user ? user.id : null;
 
-        {/* Opcional: Puedes añadir una ruta para manejar URLs no encontradas (404) */}
-        {/* <Route path="*" element={<h2>404 Not Found</h2>} /> */}
+    useEffect(() => {
+        const knownRoutes = ["/", "/login", "/register", "/misturnos", "/agendarturno"]; 
 
-      </Routes>
-    </div>
-  );
+        if (!knownRoutes.includes(location.pathname)) {
+            setNotFound(true);
+        } else {
+            setNotFound(false);
+        }
+
+        if (user && (location.pathname === "/login" || location.pathname === "/register")) {
+            navigate("/", { replace: true }); 
+        } 
+    }, [location.pathname, user, navigate]);
+
+
+    return (
+        <div className="app-background-container">
+            {!isNotFound && <Navbar user={user} setUser={setUser} />} 
+
+            <Routes>
+                <Route 
+                    path="/" 
+                    element={user ? <Home /> : <Navigate to="/login" replace />} 
+                /> 
+
+                <Route path="/login" element={<Login setUser={setUser} />} /> 
+                <Route path="/register" element={<Register />} />
+
+                <Route 
+                    path="/misturnos" 
+                    element={
+                        userId 
+                        ? <MisTurnos 
+                            userId={userId} 
+                            refreshAppointments={refreshAppointments} // PASAMOS EL ESTADO
+                            setRefreshAppointments={setRefreshAppointments} // PASAMOS EL SETTER
+                        /> 
+                        : <Navigate to="/login" replace />} 
+                />
+                <Route
+                    path="/agendarturno"
+                    element={
+                        user 
+                        ? <AgendarTurno 
+                            setRefreshAppointments={setRefreshAppointments} // PASAMOS EL SETTER AQUI TAMBIEN
+                        /> 
+                        : <Navigate to="/login" replace />}
+                />
+
+                <Route path="*" element={<NotFound />} />
+            </Routes>
+        </div>
+    );
 }
 
 export default App;
